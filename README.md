@@ -149,3 +149,5 @@ The UI checks open a Tkinter window and therefore require a working desktop sess
 ### 12. Summary
 
 Sahyadri Fort Atlas is a modular Python desktop application that combines a local fort catalogue and photo collection with search, visitor notes, history, distance estimation, and map links. Its data, visual design, and UI behavior are separated into files so the project can be maintained and expanded more easily.
+#   T r e k - W i t h - M e  
+ 
