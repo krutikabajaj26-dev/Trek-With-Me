@@ -1,4 +1,4 @@
-"""Location UI behavior for the Fort Atlas."""
+"""Location and distance behavior for Trek With Me."""
 
 import json
 import threading
@@ -30,7 +30,7 @@ class LocationMixin:
             try:
                 request = urllib.request.Request(
                     url,
-                    headers={"User-Agent": "SahyadriFortAtlas/1.0", "Accept": "application/json"},
+                    headers={"User-Agent": "TrekWithMe/1.0", "Accept": "application/json"},
                 )
                 with urllib.request.urlopen(request, timeout=5) as response:
                     data = json.loads(response.read().decode("utf-8"))

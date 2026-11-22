@@ -1,10 +1,10 @@
-# Sahyadri Fort Atlas
+# Trek With Me
 
 ## Project Report
 
 ### 1. Project overview
 
-Sahyadri Fort Atlas is a local desktop guide to forts in Maharashtra. It brings fort photographs, short historical notes, visitor information, and map links together in one Python application. The interface is built with Tkinter and reads its catalogue and photographs from files included with the project.
+Trek With Me is a local desktop guide to forts in Maharashtra. It brings fort photographs, short historical notes, visitor information, and map links together in one Python application. The interface is built with Tkinter and reads its catalogue and photographs from files included with the project.
 
 The current catalogue contains eight forts: Lohagad, Raigad, Rajgad, Sinhagad, Sindhudurg, Pratapgad, Shivneri, and Panhala.
 
@@ -89,7 +89,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Close the Sahyadri Fort Atlas window to exit.
+Close the Trek With Me window to exit.
 
 ### 7. Project structure
 
@@ -102,7 +102,7 @@ SEM1 PROJ/
 ├── fort_catalog.py           # Console catalogue listing example
 ├── single_fort.py            # Console single-fort example
 ├── requirements.txt          # Python package requirements
-├── fort_atlas/
+├── trek_with_me/
 │   ├── config.py              # Shared paths and colour palette
 │   ├── data.py                # Loads the local JSON catalogue
 │   ├── visuals.py             # Optional Pillow image imports
@@ -148,6 +148,6 @@ The UI checks open a Tkinter window and therefore require a working desktop sess
 
 ### 12. Summary
 
-Sahyadri Fort Atlas is a modular Python desktop application that combines a local fort catalogue and photo collection with search, visitor notes, history, distance estimation, and map links. Its data, visual design, and UI behavior are separated into files so the project can be maintained and expanded more easily.
+Trek With Me is a modular Python desktop application that combines a local fort catalogue and photo collection with search, visitor notes, history, distance estimation, and map links. Its data, visual design, and UI behavior are separated into files so the project can be maintained and expanded more easily.
 #   T r e k - W i t h - M e  
  

@@ -1,6 +1,6 @@
 import unittest
 
-from app import FortAtlasApp, load_forts
+from app import TrekWithMeApp, load_forts
 from distance_calc import haversine_distance
 
 
@@ -15,7 +15,7 @@ class DesktopAtlasTests(unittest.TestCase):
         self.assertEqual(haversine_distance(18.5204, 73.8567, 18.7089, 73.4767), 45.2)
 
     def test_desktop_window_initializes_with_a_fort_selected(self):
-        window = FortAtlasApp()
+        window = TrekWithMeApp()
         try:
             window.update_idletasks()
             self.assertIsNotNone(window.selected_fort)
@@ -31,7 +31,7 @@ class DesktopAtlasTests(unittest.TestCase):
             window.destroy()
 
     def test_intro_finishes_and_side_panels_slide_into_view(self):
-        window = FortAtlasApp()
+        window = TrekWithMeApp()
         try:
             window.after(1900, window.quit)
             window.mainloop()

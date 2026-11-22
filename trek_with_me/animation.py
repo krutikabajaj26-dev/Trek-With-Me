@@ -1,4 +1,4 @@
-"""Animation UI behavior for the Fort Atlas."""
+"""Hero and intro animations for Trek With Me."""
 
 import tkinter as tk
 from .config import COLORS
@@ -44,7 +44,7 @@ class AnimationMixin:
 
         # Soft vignette and fine frame around the immersive photo.
         self.hero.create_rectangle(0, 0, width, height, fill="", outline="", tags="art")
-        self.hero.create_text(width/2, 48, text="EXPLORE THE SAHYADRI FORTS", fill="#EEE8D8", font=("Segoe UI", 9, "bold"), tags="art")
+        self.hero.create_text(width/2, 48, text="TREK WITH ME  ·  EXPLORE THE SAHYADRI FORTS", fill="#EEE8D8", font=("Segoe UI", 9, "bold"), tags="art")
         fort_name = fort.get("name", "Sahyadri Fort").replace(" Fort", "").upper()
         size = max(34, min(68, int(720 / max(1, len(fort_name)) * 1.5)))
         self.hero.create_text(width/2+2, height*.30+3, text=fort_name, fill="#111B15", font=("Segoe UI", size, "bold"), tags="art")
@@ -125,9 +125,9 @@ class AnimationMixin:
         self._intro_canvas.create_line(sw/2-plate_w*.36, center_y-99, sw/2+plate_w*.36,
                                        center_y-99, fill="#77867A", width=1)
         logo_size = max(38, min(58, int(sw/27)))
-        self._intro_canvas.create_text(sw/2, center_y-45, text="▲  SAHYADRI", fill=COLORS["white"],
+        self._intro_canvas.create_text(sw/2, center_y-45, text="▲  TREK WITH ME", fill=COLORS["white"],
                                        font=("Georgia", logo_size, "bold"))
-        self._intro_canvas.create_text(sw/2, center_y+5, text="FORT ATLAS", fill=COLORS["lime"],
+        self._intro_canvas.create_text(sw/2, center_y+5, text="SAHYADRI FORT GUIDE", fill=COLORS["lime"],
                                        font=("Segoe UI", 12, "bold"))
         self._intro_canvas.create_text(sw/2, center_y+45, text="Stories carved into the Sahyadris",
                                        fill=COLORS["white"], font=("Georgia", 17, "italic"))

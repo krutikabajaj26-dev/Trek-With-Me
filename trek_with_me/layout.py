@@ -1,4 +1,4 @@
-"""Layout UI behavior for the Fort Atlas."""
+"""Dashboard layout and panel behavior for Trek With Me."""
 
 import ctypes
 import os
@@ -26,8 +26,8 @@ class LayoutMixin:
         tk.Label(header, text="▲", bg="#17201D", fg=COLORS["lime"], font=("Segoe UI", 20, "bold")).pack(side="left", padx=(0, 8))
         brand = tk.Frame(header, bg="#17201D")
         brand.pack(side="left")
-        tk.Label(brand, text="SAHYADRI", bg="#17201D", fg=COLORS["white"], font=("Segoe UI", 15, "bold")).pack(anchor="w")
-        tk.Label(brand, text="FORT ATLAS", bg="#17201D", fg=COLORS["muted"], font=("Segoe UI", 7, "bold")).pack(anchor="w")
+        tk.Label(brand, text="TREK WITH ME", bg="#17201D", fg=COLORS["white"], font=("Segoe UI", 15, "bold")).pack(anchor="w")
+        tk.Label(brand, text="SAHYADRI FORT GUIDE", bg="#17201D", fg=COLORS["muted"], font=("Segoe UI", 7, "bold")).pack(anchor="w")
         tk.Button(header, text="DISCOVER", command=self._focus_search, bg="#17201D", fg=COLORS["white"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(42, 8))
         tk.Button(header, text="FORT COLLECTION", command=self._focus_collection, bg="#17201D", fg=COLORS["muted"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9)).pack(side="left", padx=8)
         self.distance_nav = tk.Button(header, text="DISTANCE FROM ME", command=self._track_distance, bg="#17201D", fg=COLORS["lime"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9, "bold"))

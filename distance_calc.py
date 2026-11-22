@@ -38,7 +38,7 @@ if __name__ == "__main__":
     dest_name = "Lohagad Fort"
     dest_lat, dest_lon = 18.7089, 73.4767
     dist = haversine_distance(start_lat, start_lon, dest_lat, dest_lon)
-    print("=== SAHYADRI DISTANCE CALCULATOR ===")
+    print("=== TREK WITH ME DISTANCE CALCULATOR ===")
     print(f"Starting Point : {start_name} [{start_lat}, {start_lon}]")
     print(f"Destination    : {dest_name} [{dest_lat}, {dest_lon}]")
     print(f"Direct Distance: {dist} km")

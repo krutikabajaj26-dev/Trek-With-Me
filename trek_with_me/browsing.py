@@ -1,4 +1,4 @@
-"""Browsing UI behavior for the Fort Atlas."""
+"""Fort browsing behavior for Trek With Me."""
 
 import tkinter as tk
 from .config import COLORS

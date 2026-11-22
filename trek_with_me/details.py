@@ -1,4 +1,4 @@
-"""Details UI behavior for the Fort Atlas."""
+"""History and highlights views for Trek With Me."""
 
 import tkinter as tk
 from tkinter import ttk

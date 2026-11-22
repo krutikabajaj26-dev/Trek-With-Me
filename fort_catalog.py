@@ -22,7 +22,7 @@ with open(file_path, "r", encoding="utf-8") as file:
     forts = json.load(file)
 
 # Display a header showing the total count using len()
-print(f"=== SAHYADRI FORT ATLAS: {len(forts)} FORTS LOADED ===")
+print(f"=== TREK WITH ME: {len(forts)} FORTS LOADED ===")
 
 # Loop through each fort one by one
 # enumerate(..., start=1) gives us a number counter (1, 2, 3...) for each item

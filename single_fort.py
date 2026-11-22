@@ -34,7 +34,7 @@ fort = {
 }
 
 # Print a header banner
-print("=== SAHYADRI FORT ATLAS: PREVIEW ===")
+print("=== TREK WITH ME: FORT PREVIEW ===")
 
 # An f-string lets us inject dictionary values directly inside text using { }
 print(f"Fort Name     : {fort['name']} ({fort['marathi_name']})")

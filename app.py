@@ -1,20 +1,20 @@
-"""Local Sahyadri Fort Atlas desktop dashboard. Run with: python app.py"""
+"""Trek With Me desktop fort guide. Run with: python app.py"""
 
 import tkinter as tk
 
-from fort_atlas.animation import AnimationMixin
-from fort_atlas.browsing import BrowsingMixin
-from fort_atlas.config import COLORS
-from fort_atlas.data import load_forts
-from fort_atlas.details import DetailsMixin
-from fort_atlas.layout import LayoutMixin
-from fort_atlas.location import LocationMixin
+from trek_with_me.animation import AnimationMixin
+from trek_with_me.browsing import BrowsingMixin
+from trek_with_me.config import COLORS
+from trek_with_me.data import load_forts
+from trek_with_me.details import DetailsMixin
+from trek_with_me.layout import LayoutMixin
+from trek_with_me.location import LocationMixin
 
 
-class FortAtlasApp(LayoutMixin, AnimationMixin, BrowsingMixin, LocationMixin, DetailsMixin, tk.Tk):
+class TrekWithMeApp(LayoutMixin, AnimationMixin, BrowsingMixin, LocationMixin, DetailsMixin, tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Sahyadri Fort Atlas")
+        self.title("Trek With Me")
         self.geometry("1420x900")
         self.minsize(1050, 720)
         self.configure(bg=COLORS["ink"])
@@ -47,4 +47,4 @@ class FortAtlasApp(LayoutMixin, AnimationMixin, BrowsingMixin, LocationMixin, De
 
 
 if __name__ == "__main__":
-    FortAtlasApp().mainloop()
+    TrekWithMeApp().mainloop()
