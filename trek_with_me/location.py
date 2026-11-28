@@ -16,7 +16,8 @@ class LocationMixin:
         self._distance_request_id += 1
         request_id = self._distance_request_id
         self.distance_status.configure(text="Finding your approximate internet location…")
-        self.distance_nav.configure(state="disabled")
+        self._distance_busy = True
+        self._draw_navigation()
         self.track_distance_button.configure(state="disabled")
         threading.Thread(target=self._lookup_location, args=(request_id,), daemon=True).start()
     def _lookup_location(self, request_id):
@@ -55,14 +56,13 @@ class LocationMixin:
     def _finish_distance_lookup(self, request_id, location, error):
         if request_id != self._distance_request_id or not self.winfo_exists():
             return
-        self.distance_nav.configure(state="normal")
+        self._distance_busy = False
+        self._draw_navigation()
         self.track_distance_button.configure(state="normal")
         if error:
             self.distance_status.configure(text="Couldn't find your location online. Try again or enter coordinates manually.")
-            self.manual_location_button.pack(fill="x", padx=12, pady=(0, 6), before=self.history_button)
             return
         self.current_location = location
-        self.manual_location_button.pack_forget()
         self._display_fort_distance()
     def _display_fort_distance(self):
         fort = self.selected_fort
@@ -116,7 +116,6 @@ class LocationMixin:
                 return
             self.current_location = {"latitude": latitude, "longitude": longitude, "place": "your entered location"}
             self._display_fort_distance()
-            self.manual_location_button.pack_forget()
             dialog.destroy()
 
         tk.Button(body, text="Save starting point", command=save_location, bg=COLORS["forest"],

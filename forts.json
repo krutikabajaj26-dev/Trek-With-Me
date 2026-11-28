@@ -11,14 +11,35 @@
     "tagline": "The Iron Fort known for its Vinchukata ridge",
     "significance": "[to verify] Captured by Chhatrapati Shivaji Maharaj in 1648; later used by Nana Phadnavis to guard state treasury.",
     "moments": [
-      {"year": "1648", "title": "Captured by Shivaji Maharaj", "text": "[to verify] Shivaji Maharaj captured Lohagad from Nizamshahi remnants."},
-      {"year": "1665", "title": "Treaty of Purandar", "text": "[to verify] Ceded temporarily under the treaty to the Mughals."},
-      {"year": "1670", "title": "Recaptured by Marathas", "text": "[to verify] Recaptured by Shivaji Maharaj after Surat raid."}
+      {
+        "year": "1648",
+        "title": "Captured by Shivaji Maharaj",
+        "text": "[to verify] Shivaji Maharaj captured Lohagad from Nizamshahi remnants."
+      },
+      {
+        "year": "1665",
+        "title": "Treaty of Purandar",
+        "text": "[to verify] Ceded temporarily under the treaty to the Mughals."
+      },
+      {
+        "year": "1670",
+        "title": "Recaptured by Marathas",
+        "text": "[to verify] Recaptured by Shivaji Maharaj after Surat raid."
+      }
     ],
     "highlights": [
-      {"label": "Vinchukata", "text": "A long, narrow 1.5 km fortification resembling a scorpion tail."},
-      {"label": "Maha Darwaja", "text": "Grand, well-preserved multi-arched gate complex."},
-      {"label": "Laxmi Kothi", "text": "Large cave storage used for supplies and treasury."}
+      {
+        "label": "Vinchukata",
+        "text": "A long, narrow 1.5 km fortification resembling a scorpion tail."
+      },
+      {
+        "label": "Maha Darwaja",
+        "text": "Grand, well-preserved multi-arched gate complex."
+      },
+      {
+        "label": "Laxmi Kothi",
+        "text": "Large cave storage used for supplies and treasury."
+      }
     ],
     "getting_up": "Gradual stone steps starting from Malavali / Lohagadwadi village.",
     "allow_time": "3-4 hours",
@@ -36,14 +57,35 @@
     "tagline": "Gibraltar of the East & Capital of Swarajya",
     "significance": "[to verify] Chosen by Chhatrapati Shivaji Maharaj as the capital in 1674 for the grand coronation.",
     "moments": [
-      {"year": "1656", "title": "Seized from More clan", "text": "[to verify] Shivaji Maharaj seized the peak originally known as Rairi."},
-      {"year": "1674", "title": "Coronation of Shivaji Maharaj", "text": "[to verify] Grand coronation established the Maratha sovereign state."},
-      {"year": "1680", "title": "Samadhi of Shivaji Maharaj", "text": "[to verify] Resting place and samadhi temple of Shivaji Maharaj."}
+      {
+        "year": "1656",
+        "title": "Seized from More clan",
+        "text": "[to verify] Shivaji Maharaj seized the peak originally known as Rairi."
+      },
+      {
+        "year": "1674",
+        "title": "Coronation of Shivaji Maharaj",
+        "text": "[to verify] Grand coronation established the Maratha sovereign state."
+      },
+      {
+        "year": "1680",
+        "title": "Samadhi of Shivaji Maharaj",
+        "text": "[to verify] Resting place and samadhi temple of Shivaji Maharaj."
+      }
     ],
     "highlights": [
-      {"label": "Raj Sabha", "text": "The royal court with acoustic resonance where even whispers carry to the throne."},
-      {"label": "Maha Darwaja", "text": "The imposing entrance flanked by twin bastions."},
-      {"label": "Hirkani Bastion", "text": "Named after Hirkani, the milkmaid who scaled the sheer cliff after sunset."}
+      {
+        "label": "Raj Sabha",
+        "text": "The royal court with acoustic resonance where even whispers carry to the throne."
+      },
+      {
+        "label": "Maha Darwaja",
+        "text": "The imposing entrance flanked by twin bastions."
+      },
+      {
+        "label": "Hirkani Bastion",
+        "text": "Named after Hirkani, the milkmaid who scaled the sheer cliff after sunset."
+      }
     ],
     "getting_up": "Around 1,737 stone steps from Pachad base, or a 5-minute ropeway ride.",
     "allow_time": "Full day (5-6 hours)",
@@ -61,14 +103,35 @@
     "tagline": "The King of Forts and the Fort of Kings",
     "significance": "[to verify] Served as the sovereign capital of the Maratha Empire for over 26 years.",
     "moments": [
-      {"year": "1646", "title": "Fortification Begins", "text": "[to verify] Shivaji Maharaj began major construction on Murumbdev peak."},
-      {"year": "1665", "title": "Safe Haven", "text": "[to verify] Retained as one of the 12 forts during the Treaty of Purandar."},
-      {"year": "1671", "title": "Capital Relocated", "text": "[to verify] Capital shifted to Raigad due to strategic needs."}
+      {
+        "year": "1646",
+        "title": "Fortification Begins",
+        "text": "[to verify] Shivaji Maharaj began major construction on Murumbdev peak."
+      },
+      {
+        "year": "1665",
+        "title": "Safe Haven",
+        "text": "[to verify] Retained as one of the 12 forts during the Treaty of Purandar."
+      },
+      {
+        "year": "1671",
+        "title": "Capital Relocated",
+        "text": "[to verify] Capital shifted to Raigad due to strategic needs."
+      }
     ],
     "highlights": [
-      {"label": "Balekilla", "text": "Highest central citadel offering panoramic 360-degree views."},
-      {"label": "Suvela Machi", "text": "A narrow fortified ridge featuring Nedhe (a natural needle-eye rock hole)."},
-      {"label": "Padmavati Machi", "text": "Expansive plateau with Padmavati temple, lake, and living quarters."}
+      {
+        "label": "Balekilla",
+        "text": "Highest central citadel offering panoramic 360-degree views."
+      },
+      {
+        "label": "Suvela Machi",
+        "text": "A narrow fortified ridge featuring Nedhe (a natural needle-eye rock hole)."
+      },
+      {
+        "label": "Padmavati Machi",
+        "text": "Expansive plateau with Padmavati temple, lake, and living quarters."
+      }
     ],
     "getting_up": "Steep trek from Gunjavane (challenging) or Pali village (easier stairs).",
     "allow_time": "6-8 hours or overnight camp",
@@ -86,14 +149,35 @@
     "tagline": "The Lion's Fort guarding Pune",
     "significance": "[to verify] Site of the legendary 1670 battle led by Subhedar Tanaji Malusare to reclaim the fort.",
     "moments": [
-      {"year": "1340", "title": "Kondana Records", "text": "[to verify] Early historic records reference Nag Nayak defending Kondana."},
-      {"year": "1670", "title": "Battle of Sinhagad", "text": "[to verify] Tanaji Malusare scaled the sheer cliff at night; renamed Sinhagad."},
-      {"year": "1920s", "title": "Lokmanya Tilak Bungalow", "text": "[to verify] Bal Gangadhar Tilak used Sinhagad as a summer retreat."}
+      {
+        "year": "1340",
+        "title": "Kondana Records",
+        "text": "[to verify] Early historic records reference Nag Nayak defending Kondana."
+      },
+      {
+        "year": "1670",
+        "title": "Battle of Sinhagad",
+        "text": "[to verify] Tanaji Malusare scaled the sheer cliff at night; renamed Sinhagad."
+      },
+      {
+        "year": "1920s",
+        "title": "Lokmanya Tilak Bungalow",
+        "text": "[to verify] Bal Gangadhar Tilak used Sinhagad as a summer retreat."
+      }
     ],
     "highlights": [
-      {"label": "Tanaji Memorial", "text": "Monument and samadhi commemorating hero Tanaji Malusare."},
-      {"label": "Kalyan Darwaja", "text": "South-facing ancient gate pointing toward Konkan."},
-      {"label": "Kade Lot", "text": "A dizzying sheer cliff historically used for punitive actions."}
+      {
+        "label": "Tanaji Memorial",
+        "text": "Monument and samadhi commemorating hero Tanaji Malusare."
+      },
+      {
+        "label": "Kalyan Darwaja",
+        "text": "South-facing ancient gate pointing toward Konkan."
+      },
+      {
+        "label": "Kade Lot",
+        "text": "A dizzying sheer cliff historically used for punitive actions."
+      }
     ],
     "getting_up": "Motorable road to the top from base, or a 2-hour walking trek from Atkarwadi.",
     "allow_time": "3-4 hours",
@@ -111,14 +195,35 @@
     "tagline": "The Pride of the Jawali Valley",
     "significance": "[to verify] Site of the fateful 1659 meeting and battle between Shivaji Maharaj and Afzal Khan.",
     "moments": [
-      {"year": "1656", "title": "Commissioned by Shivaji", "text": "[to verify] Built under the supervision of Moropant Trimbak Pingle in Jawali."},
-      {"year": "1659", "title": "Defeat of Afzal Khan", "text": "[to verify] Decisive victory that established Maratha military prowess."},
-      {"year": "1957", "title": "Equestrian Statue", "text": "[to verify] Grand bronze statue unveiled by Prime Minister Jawaharlal Nehru."}
+      {
+        "year": "1656",
+        "title": "Commissioned by Shivaji",
+        "text": "[to verify] Built under the supervision of Moropant Trimbak Pingle in Jawali."
+      },
+      {
+        "year": "1659",
+        "title": "Defeat of Afzal Khan",
+        "text": "[to verify] Decisive victory that established Maratha military prowess."
+      },
+      {
+        "year": "1957",
+        "title": "Equestrian Statue",
+        "text": "[to verify] Grand bronze statue unveiled by Prime Minister Jawaharlal Nehru."
+      }
     ],
     "highlights": [
-      {"label": "Bhavani Temple", "text": "Sacred shrine housing the deity worshipped by Shivaji Maharaj."},
-      {"label": "Afzal Khan Tower & Tomb", "text": "Historic site of the encounter at the foot of the fort."},
-      {"label": "Upper Citadel (Balekilla)", "text": "Commanding viewpoint overlooking the dense Mahabaleshwar forests."}
+      {
+        "label": "Bhavani Temple",
+        "text": "Sacred shrine housing the deity worshipped by Shivaji Maharaj."
+      },
+      {
+        "label": "Afzal Khan Tower & Tomb",
+        "text": "Historic site of the encounter at the foot of the fort."
+      },
+      {
+        "label": "Upper Citadel (Balekilla)",
+        "text": "Commanding viewpoint overlooking the dense Mahabaleshwar forests."
+      }
     ],
     "getting_up": "Well-paved 450 stone steps from vehicle parking.",
     "allow_time": "2-3 hours",
@@ -136,14 +241,35 @@
     "tagline": "The Sacred Birthplace of Shivaji Maharaj",
     "significance": "[to verify] Birthplace of Chhatrapati Shivaji Maharaj in 1630, endowed with 7 concentric defensive gates.",
     "moments": [
-      {"year": "1630", "title": "Birth of Shivaji Maharaj", "text": "[to verify] Born to Jijabai in the royal palace within the citadel."},
-      {"year": "1673", "title": "Maratha Campaign", "text": "[to verify] Repeated attempts by Maratha forces to wrest control from Mughals."},
-      {"year": "1716", "title": "Restoration to Marathas", "text": "[to verify] Returned under the treaty between Shahu Maharaj and Mughals."}
+      {
+        "year": "1630",
+        "title": "Birth of Shivaji Maharaj",
+        "text": "[to verify] Born to Jijabai in the royal palace within the citadel."
+      },
+      {
+        "year": "1673",
+        "title": "Maratha Campaign",
+        "text": "[to verify] Repeated attempts by Maratha forces to wrest control from Mughals."
+      },
+      {
+        "year": "1716",
+        "title": "Restoration to Marathas",
+        "text": "[to verify] Returned under the treaty between Shahu Maharaj and Mughals."
+      }
     ],
     "highlights": [
-      {"label": "Birthplace Monument", "text": "Two-storey building marking where Shivaji Maharaj was born."},
-      {"label": "Shivai Devi Temple", "text": "Ancient rock-cut temple after which Shivaji was named."},
-      {"label": "Seven Defensive Gates", "text": "Concentric gates including Maha Darwaja, Pir Gate, and Phatak Gate."}
+      {
+        "label": "Birthplace Monument",
+        "text": "Two-storey building marking where Shivaji Maharaj was born."
+      },
+      {
+        "label": "Shivai Devi Temple",
+        "text": "Ancient rock-cut temple after which Shivaji was named."
+      },
+      {
+        "label": "Seven Defensive Gates",
+        "text": "Concentric gates including Maha Darwaja, Pir Gate, and Phatak Gate."
+      }
     ],
     "getting_up": "Paved and stepped trail with railings from the main parking gate.",
     "allow_time": "3-4 hours",
@@ -157,18 +283,39 @@
     "kind": "sea",
     "elevation_m": 9,
     "lat": 16.0425,
-    "lon": 73.4600,
+    "lon": 73.46,
     "tagline": "The Impregnable Ocean Sentinel",
     "significance": "[to verify] Built directly on Kurte island in 1664 to counter naval powers like the Siddis, Portuguese, and British.",
     "moments": [
-      {"year": "1664", "title": "Foundation Laid", "text": "[to verify] Shivaji Maharaj laid the foundation stone using molten lead."},
-      {"year": "1667", "title": "Construction Complete", "text": "[to verify] Fortress wall completed under chief architect Hiroji Indulkar."},
-      {"year": "1765", "title": "Captured by British", "text": "[to verify] Captured temporarily by British forces and renamed Fort Augustus."}
+      {
+        "year": "1664",
+        "title": "Foundation Laid",
+        "text": "[to verify] Shivaji Maharaj laid the foundation stone using molten lead."
+      },
+      {
+        "year": "1667",
+        "title": "Construction Complete",
+        "text": "[to verify] Fortress wall completed under chief architect Hiroji Indulkar."
+      },
+      {
+        "year": "1765",
+        "title": "Captured by British",
+        "text": "[to verify] Captured temporarily by British forces and renamed Fort Augustus."
+      }
     ],
     "highlights": [
-      {"label": "Shivaji Temple", "text": "Only temple where Shivaji Maharaj is depicted without a beard."},
-      {"label": "Hand & Foot Prints", "text": "Preserved impressions of Shivaji Maharaj in stone blocks."},
-      {"label": "Hidden Entrance (Dilli Darwaja)", "text": "Entrance ingeniously concealed within zig-zag bastion walls."}
+      {
+        "label": "Shivaji Temple",
+        "text": "Only temple where Shivaji Maharaj is depicted without a beard."
+      },
+      {
+        "label": "Hand & Foot Prints",
+        "text": "Preserved impressions of Shivaji Maharaj in stone blocks."
+      },
+      {
+        "label": "Hidden Entrance (Dilli Darwaja)",
+        "text": "Entrance ingeniously concealed within zig-zag bastion walls."
+      }
     ],
     "getting_up": "Accessible only by local ferry boats from Malvan jetty (15-minute ride).",
     "allow_time": "2-3 hours on the island",
@@ -186,17 +333,223 @@
     "tagline": "The Serene Hill Fortress of Southern Maharashtra",
     "significance": "[to verify] Strategic bastion where Shivaji Maharaj was besieged in 1660 and made a daring nighttime escape to Vishalgad.",
     "moments": [
-      {"year": "1192", "title": "Shilahara Origins", "text": "[to verify] Commissioned under Shilahara king Raja Bhoja II."},
-      {"year": "1660", "title": "Siege by Siddi Jauhar", "text": "[to verify] Heroic sacrifice by Baji Prabhu Deshpande to ensure Shivaji's escape."},
-      {"year": "1782", "title": "Seat of Kolhapur Queen", "text": "[to verify] Became the capital of the Karveer (Kolhapur) state under Tarabai."}
+      {
+        "year": "1192",
+        "title": "Shilahara Origins",
+        "text": "[to verify] Commissioned under Shilahara king Raja Bhoja II."
+      },
+      {
+        "year": "1660",
+        "title": "Siege by Siddi Jauhar",
+        "text": "[to verify] Heroic sacrifice by Baji Prabhu Deshpande to ensure Shivaji's escape."
+      },
+      {
+        "year": "1782",
+        "title": "Seat of Kolhapur Queen",
+        "text": "[to verify] Became the capital of the Karveer (Kolhapur) state under Tarabai."
+      }
     ],
     "highlights": [
-      {"label": "Teen Darwaza", "text": "Intricate triple-gate entrance with acoustic warning chambers."},
-      {"label": "Sajja Kothi", "text": "A scenic pavilion where Sambhaji Maharaj was stationed."},
-      {"label": "Ambar Khana", "text": "Massive granary structures capable of storing 25,000 khandis of grain."}
+      {
+        "label": "Teen Darwaza",
+        "text": "Intricate triple-gate entrance with acoustic warning chambers."
+      },
+      {
+        "label": "Sajja Kothi",
+        "text": "A scenic pavilion where Sambhaji Maharaj was stationed."
+      },
+      {
+        "label": "Ambar Khana",
+        "text": "Massive granary structures capable of storing 25,000 khandis of grain."
+      }
     ],
     "getting_up": "Motorable road leads directly onto the fort plateau; well connected by buses.",
     "allow_time": "3-4 hours",
     "safety": "Very tourist-accessible; pleasant climate year-round."
+  },
+  {
+    "id": "torna",
+    "name": "Torna Fort",
+    "marathi_name": "किल्ले तोरणा",
+    "district": "Pune",
+    "kind": "hill",
+    "elevation_m": 1403,
+    "lat": 18.2761,
+    "lon": 73.6227,
+    "tagline": "Prachandagad — the high fort above Velhe",
+    "significance": "[to verify] Maharashtra Tourism identifies Torna as an early fort captured by Chhatrapati Shivaji Maharaj in 1646. It is also known as Prachandagad.",
+    "moments": [
+      {
+        "year": "1646",
+        "title": "Captured by Shivaji Maharaj",
+        "text": "[to verify] Maharashtra Tourism describes Torna as the first fort captured by Shivaji Maharaj."
+      },
+      {
+        "year": "1665",
+        "title": "Treaty of Purandar",
+        "text": "[to verify] The fort passed to Mughal control under the treaty."
+      },
+      {
+        "year": "1670",
+        "title": "Returned to Maratha control",
+        "text": "[to verify] Maharashtra Tourism records the fort's recapture by the Marathas."
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Bini Darwaza",
+        "text": "A historic entrance on the Velhe approach."
+      },
+      {
+        "label": "Zunjar Machi",
+        "text": "A long, dramatic ridge and defensive outwork."
+      },
+      {
+        "label": "Budhla Machi",
+        "text": "A distinctive plateau with wide Sahyadri views."
+      }
+    ],
+    "getting_up": "The usual trek starts at Velhe. Allow about 3-4 hours for the uphill route; the trail is steep and rocky.",
+    "allow_time": "6-8 hours for the return trek and fort visit",
+    "safety": "The route has steep sections and exposed ridges. Wet monsoon rock can be slippery; stay back from cliff edges.",
+    "sources": [
+      "https://maharashtratourism.gov.in/fort/torna/",
+      "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20VI/Chap%20%2820%29/Places%20Of%20Interest.htm"
+    ]
+  },
+  {
+    "id": "purandar",
+    "name": "Purandar Fort",
+    "marathi_name": "किल्ले पुरंदर",
+    "district": "Pune",
+    "kind": "hill",
+    "elevation_m": 1374,
+    "lat": 18.2808,
+    "lon": 73.9736,
+    "tagline": "A twin-fort stronghold above the Saswad region",
+    "significance": "[to verify] Purandar is a major hill fort associated with the Treaty of Purandar and the birthplace of Sambhaji Maharaj, as described by Maharashtra Tourism.",
+    "moments": [
+      {
+        "year": "1646",
+        "title": "Captured by Shivaji Maharaj",
+        "text": "[to verify] Maharashtra Tourism dates Shivaji Maharaj's capture of Purandar to 1646."
+      },
+      {
+        "year": "1665",
+        "title": "Treaty of Purandar",
+        "text": "[to verify] After a Mughal siege, the treaty transferred Purandar and other forts to Mughal control."
+      },
+      {
+        "year": "1670",
+        "title": "Maratha recapture",
+        "text": "[to verify] Maharashtra Tourism notes that the fort was later recaptured by Shivaji Maharaj."
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Upper Fort",
+        "text": "The main fortified summit and its historic structures."
+      },
+      {
+        "label": "Vajragad",
+        "text": "The smaller neighboring fort linked to Purandar's defenses."
+      },
+      {
+        "label": "Kedareshwar Temple",
+        "text": "A hilltop shrine within the fort complex."
+      }
+    ],
+    "getting_up": "Approaches are via the Saswad and Narayanpur side. Check current visitor access rules locally before travelling.",
+    "allow_time": "3-4 hours, depending on access and route",
+    "safety": "Some areas may have access restrictions. Follow posted instructions and confirm entry conditions before setting out.",
+    "sources": [
+      "https://maharashtratourism.gov.in/fort/purandar/",
+      "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20VI/Chap%20%2820%29/Places%20Of%20Interest.htm"
+    ]
+  },
+  {
+    "id": "visapur",
+    "name": "Visapur Fort",
+    "marathi_name": "किल्ले विसापूर",
+    "district": "Pune",
+    "kind": "hill",
+    "elevation_m": 1084,
+    "lat": 18.7225,
+    "lon": 73.49,
+    "tagline": "Broad ramparts above the old Bor Ghat route",
+    "significance": "[to verify] Incredible India describes Visapur as a fort built by Peshwa Balaji Vishwanath between 1713 and 1720, alongside Lohagad guarding the Bor Ghat trade route.",
+    "moments": [
+      {
+        "year": "1713-1720",
+        "title": "Visapur Fort built",
+        "text": "[to verify] Incredible India dates the fort's construction to the time of Peshwa Balaji Vishwanath."
+      },
+      {
+        "year": "1818",
+        "title": "British campaign",
+        "text": "[to verify] The fort was damaged during the British capture of the region; verify details before publication."
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Fortification wall",
+        "text": "Long ramparts run across the broad summit plateau."
+      },
+      {
+        "label": "Caves and cisterns",
+        "text": "Rock-cut spaces and water storage remain inside the fort."
+      },
+      {
+        "label": "Lohagad and Pawna views",
+        "text": "The high plateau overlooks the neighboring fort and lake region."
+      }
+    ],
+    "getting_up": "Common trekking approaches begin near Bhaje and Malavli. Check local trail conditions; allow several hours for the ascent and fort visit.",
+    "allow_time": "3-4 hours for the trek and fort visit",
+    "safety": "Monsoon waterfall sections and stone paths can be very slippery. Avoid climbing active waterfalls and allow time to descend before dark.",
+    "sources": [
+      "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/pune/lohagad-and-visapur.html",
+      "https://www.visitmaharashtra.co.in/curated-itineraries/monsoon-trails/visapur-fort"
+    ]
+  },
+  {
+    "id": "tikona",
+    "name": "Tikona Fort",
+    "marathi_name": "किल्ले तिकोना",
+    "district": "Pune",
+    "kind": "hill",
+    "elevation_m": 1091,
+    "lat": 18.6317,
+    "lon": 73.5128,
+    "tagline": "Vitandgad — a triangular summit above Pawna",
+    "significance": "Tikona, also called Vitandgad, is a triangular hill fort in Maval. The old Pune Gazetteer describes its successive gateways, temples, and water tanks.",
+    "moments": [
+      {
+        "year": "1750",
+        "title": "Tung and Tikona exchanged",
+        "text": "[to verify] The Maharashtra Gazetteer records the Peshwa exchanging Sinhagad for the hill forts of Tung and Tikona."
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Paltha and Vetal gates",
+        "text": "Historic gateways lead into the fort."
+      },
+      {
+        "label": "Hilltop temples",
+        "text": "The old Gazetteer notes Taljai and Trimbakeshwar temples on the fort."
+      },
+      {
+        "label": "Pawna landscape",
+        "text": "Views stretch across the reservoir and nearby Maval forts."
+      }
+    ],
+    "getting_up": "The common approach is from Tikona Peth. The short climb includes steep steps; check the local trail and access conditions.",
+    "allow_time": "2-3 hours for the return trek and visit",
+    "safety": "The final approach is steep and exposed. Use footwear with good grip and avoid the climb in heavy rain or poor visibility.",
+    "sources": [
+      "https://www.pmrda.gov.in/en/tourism/",
+      "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20VI/Chap%20%2820%29/Places%20Of%20Interest.htm"
+    ]
   }
 ]

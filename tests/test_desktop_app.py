@@ -7,9 +7,10 @@ from distance_calc import haversine_distance
 class DesktopAtlasTests(unittest.TestCase):
     def test_local_catalog_loads_forts_and_marathi_names(self):
         forts = load_forts()
-        self.assertEqual(len(forts), 8)
+        self.assertEqual(len(forts), 12)
         self.assertEqual(forts[0]["id"], "lohagad")
         self.assertIn("लोहगड", forts[0]["marathi_name"])
+        self.assertTrue({"torna", "purandar", "visapur", "tikona"}.issubset({fort["id"] for fort in forts}))
 
     def test_distance_calculation(self):
         self.assertEqual(haversine_distance(18.5204, 73.8567, 18.7089, 73.4767), 45.2)

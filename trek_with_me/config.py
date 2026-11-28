@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "forts.json"
 PHOTO_DIR = ROOT / "assets" / "forts"
+LOGO_FILE = ROOT / "assets" / "trek_with_me_logo.png"
+HOME_PHOTO_FILE = ROOT / "assets" / "home_hero.jpg"
 COLORS = {
     "ink": "#17201B",
     "panel": "#27312B",

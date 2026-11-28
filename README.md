@@ -10,7 +10,7 @@
 | Application type | Local Windows desktop application |
 | Language and interface | Python and Tkinter |
 | Main data source | Local `forts.json` file |
-| Catalogue size | Eight Maharashtra forts |
+| Catalogue size | Twelve Maharashtra forts, including eight in Pune district |
 
 ## 1. Abstract
 
@@ -35,7 +35,7 @@ The application is designed to:
 
 ## 4. Scope
 
-The current catalogue includes Lohagad, Raigad, Rajgad, Sinhagad, Sindhudurg, Pratapgad, Shivneri, and Panhala. The app reads their records from `forts.json` and looks for a corresponding photograph in `assets/forts/` using the record's ID.
+The current catalogue includes Lohagad, Raigad, Rajgad, Sinhagad, Sindhudurg, Pratapgad, Shivneri, Panhala, Torna, Purandar, Visapur, and Tikona. Eight are in Pune district. The app reads records from `forts.json` and looks for a corresponding photograph in `assets/forts/` using each record's ID. New records also contain source links for their history and visitor details.
 
 The app is a desktop information guide. It does not book trips, provide live trail conditions, or calculate road or trekking distances.
 
@@ -43,25 +43,23 @@ The app is a desktop information guide. It does not book trips, provide live tra
 
 | Feature | Description |
 | --- | --- |
-| Fort collection | Browse and select a fort from the local list. |
-| Search | Match English or Marathi names, district names, and taglines. |
-| Filters | Narrow the collection by hill or sea fort and by district. |
+| Your Journey | Start from the home screen, choose from one dropdown containing every fort (marked Hill or Sea), then open the selected fort dashboard. |
 | Fort snapshot | View the selected fort's photograph, names, district, type, elevation, suggested visit time, and safety note. |
-| History and highlights | Read the longer guide in the same app window, including available timeline events and places to explore. |
-| Intro and dashboard | See a brief full-screen intro, then animated side panels over a fort photograph. |
+| History and highlights | Use the dashboard button to read the selected fort's full history, timeline, highlights, route, and safety notes. |
+| Intro and dashboard | See a brief full-screen intro, then a home screen using the supplied fort photo and a **Start Your Journey** button. |
+| App branding | Use the supplied logo in the dashboard header, intro screen, and Windows app icon. |
 | Distance from my location | Request an approximate internet-based location and calculate straight-line distance to the selected fort. |
 | Manual starting point | Enter latitude and longitude if the online lookup fails or a chosen starting point is preferred. |
-| Maps | Open the selected fort in Google Maps; use the available starting point to open a directions link. |
+| Maps | Open Google Maps from the Discover header or selected fort's history guide; use a starting point for directions. |
 | Scrolling | Scroll the history page with a mouse wheel or Windows touchpad gesture. |
 
 ## 6. Interface design
 
-The main dashboard uses a dark forest and heritage gold palette. The history page uses lighter cream and sand colours to make longer text easier to read. The side panels use a translucent glass treatment.
+The Discover dashboard uses a full-width fort photograph with a dark forest and heritage gold header. Fort Collection uses a lighter cream and sand reading view for the search results and longer guides.
 
 | UI role | Colour | Hex value |
 | --- | --- | --- |
 | Main dashboard background | Deep ink green | `#17201B` |
-| Side panels | Dark green charcoal | `#27312B` |
 | Panel controls | Muted green | `#354139` |
 | Main light text | Warm white | `#F9F7F1` |
 | Secondary text | Soft sage grey | `#C8CDC4` |
@@ -74,11 +72,11 @@ The main dashboard uses a dark forest and heritage gold palette. The history pag
 
 ## 7. Application workflow
 
-1. The app loads the fort records from `forts.json` and prepares the dashboard.
-2. The visitor searches or filters the collection and selects a fort.
-3. The dashboard updates the fort snapshot and matching local photograph.
-4. The visitor can open the history and highlights page, calculate a distance, or open the fort in Maps.
-5. The visitor returns to the collection using **Back to atlas** or the **Escape** key.
+1. The app loads the fort records from `forts.json` and opens Home with the supplied photo.
+2. Home shows the supplied fort photograph and the **Start Your Journey** button.
+3. **Start Your Journey** opens the fort picker with every hill and sea fort in one dropdown.
+4. **View fort** opens the selected fort photograph dashboard; **History & highlights** opens its complete guide.
+5. The visitor can calculate a distance in Fort Collection, or open Maps from Discover or the full guide.
 
 ## 8. Installation and launch
 
@@ -109,7 +107,7 @@ Install PyInstaller and build the single-windowed executable with the fort data 
 
 ```powershell
 python -m pip install pyinstaller
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name TrekWithMe --add-data "forts.json:." --add-data "assets:assets" app.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name TrekWithMe --icon "assets/trek_with_me.ico" --add-data "forts.json:." --add-data "assets:assets" app.py
 ```
 
 The executable is created at `dist\TrekWithMe.exe`. Build it on Windows for Windows.
@@ -129,11 +127,14 @@ SEM1 PROJ/
 │   ├── config.py              # Shared theme colours and paths
 │   ├── data.py                # Loads the local JSON catalogue
 │   ├── visuals.py             # Optional Pillow image imports
-│   ├── layout.py              # Dashboard and side panels
-│   ├── animation.py           # Hero, intro, and panel animations
-│   ├── browsing.py            # Search, filters, selection, and map links
+│   ├── layout.py              # Dashboard and navigation
+│   ├── animation.py           # Hero and intro animations
+│   ├── browsing.py            # Fort search, navigation, and map links
 │   ├── location.py            # Location lookup and distance display
-│   └── details.py             # History page and scrolling behavior
+│   └── details.py             # Collection guide layout and scrolling behavior
+├── assets/trek_with_me_logo.png # Brand logo used in the interface
+├── assets/trek_with_me.ico    # Windows executable icon
+├── assets/home_hero.jpg       # Supplied photograph for the home screen
 ├── assets/forts/              # Local fort photographs and credits
 └── tests/                     # Existing automated checks
 ```
@@ -142,7 +143,7 @@ SEM1 PROJ/
 
 ## 10. Data and photograph handling
 
-Each fort record includes an ID, English and Marathi names, district, type, elevation, latitude and longitude, tagline, history text, timeline moments, highlights, approach information, suggested visit time, and a safety note. The fort ID is used to match the image filename.
+Each fort record includes an ID, English and Marathi names, district, type, elevation, latitude and longitude, tagline, history text, timeline moments, highlights, approach information, suggested visit time, and a safety note. The newly added entries include source links. The fort ID is used to match the image filename.
 
 Photograph attributions and license details are listed in [`assets/forts/CREDITS.txt`](assets/forts/CREDITS.txt). Keep the photo filename aligned with the fort ID and add attribution when adding images.
 
@@ -156,7 +157,7 @@ The Haversine calculation returns straight-line distance. It is not driving, wal
 
 The repository includes automated checks for:
 
-- Loading the eight local records and Marathi names.
+- Loading the twelve local records and Marathi names.
 - The Haversine distance calculation.
 - Selecting and filtering forts in the desktop interface.
 - The intro screen and side-panel animation.
@@ -173,7 +174,7 @@ The interface checks open a Tkinter window and require a desktop session.
 
 - History and timeline entries marked `[to verify]` in `forts.json` need reliable source checking before being treated as verified history.
 - Internet location is approximate and depends on external services.
-- The catalogue currently contains eight forts.
+- The catalogue currently contains twelve forts.
 - Future versions could include sourced references for each fort, more forts and languages, and offline route guidance.
 
 ## 14. Conclusion

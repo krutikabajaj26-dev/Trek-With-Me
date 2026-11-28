@@ -1,213 +1,212 @@
-"""Dashboard layout and panel behavior for Trek With Me."""
+"""Shared dashboard layout and application branding."""
 
-import ctypes
-import os
 import tkinter as tk
 from tkinter import ttk
-from .config import COLORS, PHOTO_DIR
-from .visuals import Image, ImageDraw, ImageFilter, ImageOps, ImageTk
+
+from .config import COLORS, HOME_PHOTO_FILE, LOGO_FILE, PHOTO_DIR
+from .visuals import Image, ImageOps, ImageTk
 
 
 class LayoutMixin:
-    def _configure_styles(self):
-        style = ttk.Style(self)
-        style.theme_use("clam")
-        style.configure("Glass.TCombobox", fieldbackground=COLORS["panel_light"], background=COLORS["panel_light"], foreground=COLORS["white"], arrowcolor=COLORS["lime"], padding=6)
-        style.map("Glass.TCombobox", fieldbackground=[("readonly", COLORS["panel_light"])], foreground=[("readonly", COLORS["white"])])
-        style.configure("Primary.TButton", background=COLORS["lime"], foreground=COLORS["ink"], font=("Segoe UI", 9, "bold"), padding=(10, 8), borderwidth=0)
-        style.map("Primary.TButton", background=[("active", "#E4C956")])
-        style.configure("Glass.TButton", background=COLORS["panel_light"], foreground=COLORS["white"], font=("Segoe UI", 9), padding=(10, 8), borderwidth=0)
-        style.map("Glass.TButton", background=[("active", "#46544A")])
-    def _layout(self):
-        header = tk.Frame(self, bg="#17201D", padx=23, pady=10,
-                          highlightbackground="#68736A", highlightthickness=1)
-        self.header = header
-        header.pack(fill="x")
-        tk.Label(header, text="▲", bg="#17201D", fg=COLORS["lime"], font=("Segoe UI", 20, "bold")).pack(side="left", padx=(0, 8))
-        brand = tk.Frame(header, bg="#17201D")
-        brand.pack(side="left")
-        tk.Label(brand, text="TREK WITH ME", bg="#17201D", fg=COLORS["white"], font=("Segoe UI", 15, "bold")).pack(anchor="w")
-        tk.Label(brand, text="SAHYADRI FORT GUIDE", bg="#17201D", fg=COLORS["muted"], font=("Segoe UI", 7, "bold")).pack(anchor="w")
-        tk.Button(header, text="DISCOVER", command=self._focus_search, bg="#17201D", fg=COLORS["white"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(42, 8))
-        tk.Button(header, text="FORT COLLECTION", command=self._focus_collection, bg="#17201D", fg=COLORS["muted"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9)).pack(side="left", padx=8)
-        self.distance_nav = tk.Button(header, text="DISTANCE FROM ME", command=self._track_distance, bg="#17201D", fg=COLORS["lime"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9, "bold"))
-        self.distance_nav.pack(side="right", padx=8)
-        tk.Button(header, text="OPEN MAP ↗", command=self._open_selected_map, bg="#17201D", fg=COLORS["white"], activebackground="#27312B", activeforeground=COLORS["white"], relief="flat", font=("Segoe UI", 9, "bold")).pack(side="right", padx=8)
-
-        self.hero = tk.Canvas(self, bg=COLORS["ink"], highlightthickness=0)
-        self.hero.pack(fill="both", expand=True)
-        self.hero.bind("<Configure>", self._draw_hero)
-
-        self.left_panel = self._make_panel()
-        tk.Label(self.left_panel, text="THE FIELD GUIDE", bg=COLORS["panel"], fg=COLORS["lime"], font=("Segoe UI", 8, "bold")).pack(anchor="w", padx=16, pady=(15, 2))
-        tk.Label(self.left_panel, text="Explore the forts", bg=COLORS["panel"], fg=COLORS["white"], font=("Georgia", 17, "bold")).pack(anchor="w", padx=16, pady=(0, 9))
-        self.search_hint = "Search forts or districts"
-        self.search_var = tk.StringVar(value=self.search_hint)
-        self.search_var.trace_add("write", self._filter)
-        self.search_entry = tk.Entry(self.left_panel, textvariable=self.search_var, bg=COLORS["panel_light"], fg=COLORS["muted"], insertbackground=COLORS["white"], relief="flat", font=("Segoe UI", 10))
-        self.search_entry.pack(fill="x", padx=14, pady=(0, 9), ipady=9)
-        self.search_entry.bind("<FocusIn>", self._clear_search_hint)
-        self.search_entry.bind("<FocusOut>", self._restore_search_hint)
-        self.kind_var = tk.StringVar(value="All types")
-        ttk.Combobox(self.left_panel, textvariable=self.kind_var, state="readonly", style="Glass.TCombobox", values=("All types", "Hill forts", "Sea forts")).pack(fill="x", padx=14, pady=(0, 7))
-        self.district_var = tk.StringVar(value="All districts")
-        districts = ("All districts", *sorted({f.get("district", "") for f in self.forts}))
-        ttk.Combobox(self.left_panel, textvariable=self.district_var, state="readonly", style="Glass.TCombobox", values=districts).pack(fill="x", padx=14, pady=(0, 10))
-        self.kind_var.trace_add("write", self._filter)
-        self.district_var.trace_add("write", self._filter)
-        tk.Frame(self.left_panel, bg=COLORS["line"], height=1).pack(fill="x", padx=14, pady=(0, 7))
-        self.fort_list = tk.Listbox(self.left_panel, activestyle="none", exportselection=False, height=8, bg="#27332D", fg=COLORS["muted"], selectbackground=COLORS["lime"], selectforeground=COLORS["ink"], highlightthickness=0, relief="flat", font=("Segoe UI", 10), borderwidth=0)
-        self.fort_list.pack(fill="x", padx=9, pady=(0, 10))
-        self.fort_list.bind("<<ListboxSelect>>", self._select)
-        self.result_count = tk.Label(self.left_panel, bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 8))
-        self.result_count.pack(side="bottom", anchor="w", padx=15, pady=(0, 12))
-
-        self.right_panel = self._make_panel()
-        tk.Label(self.right_panel, text="FORT SNAPSHOT", bg=COLORS["panel"], fg=COLORS["lime"], font=("Segoe UI", 8, "bold")).pack(anchor="w", padx=14, pady=(14, 8))
-        self.photo_label = tk.Label(self.right_panel, bg=COLORS["panel_light"], bd=0)
-        self.right_panel._glass_photo_label = self.photo_label
-        self.photo_label.pack(fill="x", padx=12)
-        self.summary_name = tk.Label(self.right_panel, bg=COLORS["panel"], fg=COLORS["white"], font=("Georgia", 19, "bold"), anchor="w")
-        self.summary_name.pack(fill="x", padx=14, pady=(12, 0))
-        self.summary_marathi = tk.Label(self.right_panel, bg=COLORS["panel"], fg=COLORS["lime"], font=("Nirmala UI", 11), anchor="w")
-        self.summary_marathi.pack(fill="x", padx=14, pady=(1, 3))
-        self.summary_tagline = tk.Label(self.right_panel, bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9), wraplength=255, justify="left", anchor="w")
-        self.summary_tagline.pack(fill="x", padx=14, pady=(0, 10))
-        self.summary_facts = tk.Label(self.right_panel, bg=COLORS["panel_light"], fg=COLORS["white"], font=("Segoe UI", 9, "bold"), justify="left", anchor="w", padx=10, pady=9)
-        self.summary_facts.pack(fill="x", padx=12, pady=(0, 9))
-        self.summary_safety = tk.Label(self.right_panel, bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 8), wraplength=255, justify="left", anchor="w")
-        self.summary_safety.pack(fill="x", padx=14, pady=(0, 10))
-        self.distance_status = tk.Label(self.right_panel, bg=COLORS["panel"], fg="#E6D7B7", font=("Segoe UI", 8, "bold"), wraplength=255, justify="left", anchor="w")
-        self.distance_status.pack(fill="x", padx=14, pady=(0, 8))
-        self.distance_status.configure(text="Approximate straight-line distance · uses internet location")
-        self.track_distance_button = ttk.Button(self.right_panel, text="Distance from my location", style="Glass.TButton", command=self._track_distance)
-        self.track_distance_button.pack(fill="x", padx=12, pady=(0, 6))
-        self.manual_location_button = ttk.Button(self.right_panel, text="Enter coordinates manually", style="Glass.TButton", command=self._open_manual_location)
-        self.manual_location_button.pack(fill="x", padx=12, pady=(0, 6))
-        self.manual_location_button.pack_forget()
-        self.history_button = ttk.Button(self.right_panel, text="History & highlights", style="Glass.TButton", command=self._open_details)
-        self.history_button.pack(fill="x", padx=12, pady=(0, 6))
-        self.map_button = ttk.Button(self.right_panel, text="Open location in Maps  ↗", style="Primary.TButton", command=self._open_selected_map)
-        self.map_button.pack(fill="x", padx=12, pady=(0, 13))
-
-        self.left_window = self.hero.create_window(-330, 82, window=self.left_panel, anchor="nw", width=282, height=620)
-        self.right_window = self.hero.create_window(1500, 82, window=self.right_panel, anchor="nw", width=286, height=620)
-    def _make_panel(self):
-        panel = tk.Frame(self, bg=COLORS["panel"], highlightbackground="#7C897D", highlightthickness=1, bd=0)
-        glass_background = tk.Label(panel, bg=COLORS["panel"], bd=0, highlightthickness=0)
-        glass_background.place(x=1, y=1, relwidth=1, relheight=1, width=-2, height=-2)
-        panel._glass_background = glass_background
-        panel.bind("<Configure>", lambda event, target=panel: self._draw_glass_panel(target, event.width, event.height))
-        self._draw_glass_panel(panel, 282, 620)
-        return panel
-    def _draw_glass_panel(self, panel, width, height):
-        background = getattr(panel, "_glass_background", None)
-        if background is None or width < 5 or height < 5:
-            return
-        size = (width, height)
-        cache_key = (size, (self.selected_fort or {}).get("id"))
-        if getattr(panel, "_glass_size", None) == cache_key:
-            return
-        panel._glass_size = cache_key
-        if os.name == "nt":
-            # The Windows layered child window blends this panel over the hero
-            # photograph directly; avoid stacking a second photo texture on it.
-            background.configure(image="", bg=COLORS["panel"])
-            panel._glass_pil = None
-            panel._glass_image = None
-            return
-        fort_image = self._photo_for(self.selected_fort)
-        if Image is None or fort_image is None:
-            background.configure(image="", bg=COLORS["panel"])
-            panel._glass_image = None
-            return
-        width, height = max(1, width-2), max(1, height-2)
-        scene = ImageOps.fit(fort_image, (width, height), method=Image.Resampling.BILINEAR)
-        scene = scene.filter(ImageFilter.GaussianBlur(radius=7))
-        tint = Image.new("RGB", (width, height), (27, 39, 32))
-        glass = Image.blend(scene, tint, 0.60).convert("RGBA")
-        reflection = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        draw = ImageDraw.Draw(reflection)
-        draw.polygon(((width*.55, 0), (width*.84, 0), (width*.57, height*.43),
-                      (width*.43, height*.43)), fill=(226, 234, 221, 24))
-        for y in range(min(90, height)):
-            alpha = max(0, int(22*(1-y/90)))
-            draw.line((0, y, width, y), fill=(255, 255, 255, alpha))
-        panel._glass_pil = Image.alpha_composite(glass, reflection).convert("RGB")
-        panel._glass_image = ImageTk.PhotoImage(panel._glass_pil)
-        background.configure(image=panel._glass_image, bg=COLORS["panel"])
-        panel.after_idle(lambda target=panel: self._blend_text_backgrounds(target))
-    def _apply_panel_transparency(self):
-        if os.name != "nt":
-            return
-        user32 = ctypes.windll.user32
-        get_style = user32.GetWindowLongW
-        set_style = user32.SetWindowLongW
-        set_layered = user32.SetLayeredWindowAttributes
-        get_style.argtypes = [ctypes.c_void_p, ctypes.c_int]
-        get_style.restype = ctypes.c_long
-        set_style.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_long]
-        set_style.restype = ctypes.c_long
-        set_layered.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_ubyte, ctypes.c_uint]
-        set_layered.restype = ctypes.c_int
-        ex_style_index = -20
-        layered_style = 0x00080000
-        alpha_flag = 0x00000002
-        color_key_flag = 0x00000001
-        clear_key = 0x00030201  # RGB(1, 2, 3), used only behind text labels.
-
-        def enable_layered(widget, key=None, alpha=255, flags=alpha_flag):
-            hwnd = widget.winfo_id()
-            style = get_style(hwnd, ex_style_index)
-            set_style(hwnd, ex_style_index, style | layered_style)
-            if key is not None:
-                widget.configure(bg="#010203", bd=0, relief="flat", highlightthickness=0)
-                set_layered(hwnd, clear_key, 255, color_key_flag)
-            else:
-                set_layered(hwnd, 0, alpha, flags)
-
-        for panel in (self.left_panel, self.right_panel):
-            enable_layered(panel, alpha=242)
-            enable_layered(panel._glass_background, alpha=168)
-            for widget in panel.winfo_children():
-                if widget is getattr(panel, "_glass_background", None):
-                    continue
-                if isinstance(widget, tk.Label) and widget is not getattr(panel, "_glass_photo_label", None):
-                    enable_layered(widget, key=clear_key)
-                elif isinstance(widget, (tk.Listbox, tk.Entry, ttk.Combobox)):
-                    enable_layered(widget, alpha=232)
-    def _blend_text_backgrounds(panel):
-        backdrop = getattr(panel, "_glass_pil", None)
-        if backdrop is None or ImageTk is None:
-            return
-        for widget in panel.winfo_children():
-            if not isinstance(widget, tk.Label) or widget is getattr(panel, "_glass_background", None):
-                continue
-            if widget is getattr(panel, "_glass_photo_label", None):
-                continue
-            width, height = widget.winfo_width(), widget.winfo_height()
-            if width < 3 or height < 3:
-                continue
-            left, top = max(0, widget.winfo_x()-1), max(0, widget.winfo_y()-1)
-            patch = backdrop.crop((left, top, min(backdrop.width, left+width), min(backdrop.height, top+height)))
-            if patch.width < 2 or patch.height < 2:
-                continue
-            cache_key = (getattr(panel, "_glass_size", None), widget.winfo_x(), widget.winfo_y(), width, height)
-            if getattr(widget, "_glass_label_key", None) == cache_key:
-                continue
-            widget._glass_label_key = cache_key
-            widget._glass_text_image = ImageTk.PhotoImage(patch)
-            widget.configure(image=widget._glass_text_image, compound="center", bg=COLORS["panel"],
-                              bd=0, relief="flat", highlightthickness=0)
     def _photo_for(self, fort):
         if Image is None or not fort:
             return None
         fort_id = fort.get("id", "")
+        if not fort_id:
+            return None
         if fort_id not in self.photo_sources:
-            path = PHOTO_DIR / f"{fort_id}.jpg"
             try:
-                with Image.open(path) as image:
+                with Image.open(PHOTO_DIR / f"{fort_id}.jpg") as image:
                     self.photo_sources[fort_id] = image.convert("RGB")
             except OSError:
                 self.photo_sources[fort_id] = None
         return self.photo_sources[fort_id]
+
+    def _home_photo(self):
+        if Image is None:
+            return None
+        if not hasattr(self, "home_photo_source"):
+            try:
+                with Image.open(HOME_PHOTO_FILE) as image:
+                    self.home_photo_source = image.convert("RGB")
+            except OSError:
+                self.home_photo_source = None
+        return self.home_photo_source
+
+    def _load_brand_photo(self, size):
+        if Image is None or ImageTk is None or not LOGO_FILE.is_file():
+            return None
+        try:
+            with Image.open(LOGO_FILE) as source:
+                logo = source.convert("RGBA")
+            bounds = logo.getchannel("A").getbbox()
+            if bounds:
+                logo = logo.crop(bounds)
+            logo.thumbnail(size, Image.Resampling.LANCZOS)
+            return ImageTk.PhotoImage(logo, master=self)
+        except (OSError, ValueError):
+            return None
+
+    def _configure_styles(self):
+        style = ttk.Style(self)
+        style.theme_use("clam")
+        style.configure("Glass.TCombobox", fieldbackground=COLORS["white"],
+                        background=COLORS["white"], foreground=COLORS["text"],
+                        arrowcolor=COLORS["forest"], padding=8)
+        style.map("Glass.TCombobox", fieldbackground=[("readonly", COLORS["white"])],
+                  foreground=[("readonly", COLORS["text"])])
+        style.configure("Primary.TButton", background=COLORS["lime"], foreground=COLORS["ink"],
+                        font=("Segoe UI", 9, "bold"), padding=(10, 8), borderwidth=0)
+        style.map("Primary.TButton", background=[("active", "#E4C956")])
+        style.configure("Glass.TButton", background=COLORS["panel_light"], foreground=COLORS["white"],
+                        font=("Segoe UI", 9), padding=(10, 8), borderwidth=0)
+        style.map("Glass.TButton", background=[("active", "#46544A")])
+
+    def _layout(self):
+        self.header = tk.Canvas(self, bg="#101D19", height=82, highlightthickness=0)
+        self.header.place(x=0, y=0, relwidth=1, height=82)
+        self.header.bind("<Configure>", self._draw_navigation)
+        self.brand_logo_photo = self._load_brand_photo((42, 42))
+        self.app_icon_photo = self._load_brand_photo((64, 64))
+        if self.app_icon_photo is not None:
+            self.iconphoto(True, self.app_icon_photo)
+
+        # Discover is the default landing screen. Fort information is searched
+        # from the separate collection view rather than fixed side panels.
+        self.hero = tk.Canvas(self, bg=COLORS["ink"], highlightthickness=0)
+        self.start_button = tk.Button(
+            self.hero, text="START YOUR JOURNEY", command=self._focus_collection,
+            bg=COLORS["lime"], fg=COLORS["ink"], activebackground="#E4C956",
+            activeforeground=COLORS["ink"], relief="flat", padx=22, pady=10,
+            font=("Segoe UI", 10, "bold"), cursor="hand2")
+        self.history_button = tk.Button(
+            self.hero, text="HISTORY & HIGHLIGHTS", command=self._open_guide,
+            bg=COLORS["panel"], fg=COLORS["white"], activebackground="#354139",
+            activeforeground=COLORS["white"], relief="flat", padx=22, pady=10,
+            highlightbackground=COLORS["lime"], highlightthickness=1,
+            font=("Segoe UI", 10, "bold"), cursor="hand2")
+        self.hero.place(x=0, y=0, relwidth=1, relheight=1)
+        self.hero.bind("<Configure>", self._draw_hero)
+        self.current_view = "home"
+        self._set_active_navigation("home")
+        self.bind("<Configure>", self._adapt_layout, add="+")
+        self.after_idle(self._adapt_layout)
+        self.tk.call("raise", self.header._w)
+
+    def _show_immersive_surface(self):
+        if self.header.winfo_manager() == "pack":
+            self.header.pack_forget()
+        if self.hero.winfo_manager() == "pack":
+            self.hero.pack_forget()
+        self.hero.place(x=0, y=0, relwidth=1, relheight=1)
+        self.header.place(x=0, y=0, relwidth=1)
+        self.tk.call("raise", self.header._w)
+
+    def _show_content_surface(self):
+        if self.hero.winfo_manager() == "place":
+            self.hero.place_forget()
+        if self.header.winfo_manager() == "place":
+            self.header.place_forget()
+        if self.header.winfo_manager() != "pack":
+            self.header.pack(fill="x")
+        self.tk.call("raise", self.header._w)
+
+    def _adapt_layout(self, event=None):
+        if event is not None and event.widget is not self:
+            return
+        width = self.winfo_width()
+        compact = width < 900
+        header_height = 106 if compact else 82
+        self.header.configure(height=header_height)
+        if self.header.winfo_manager() == "place":
+            self.header.place_configure(height=header_height)
+        self.start_button.configure(
+            font=("Segoe UI", 9 if compact else 10, "bold"),
+            padx=16 if compact else 22, pady=8 if compact else 10)
+        self.history_button.configure(
+            font=("Segoe UI", 9 if compact else 10, "bold"),
+            padx=16 if compact else 22, pady=8 if compact else 10)
+        self._draw_navigation()
+
+    def _set_active_navigation(self, current):
+        self._navigation_current = current
+        if hasattr(self, "header"):
+            self._draw_navigation()
+
+    def _draw_navigation(self, _event=None):
+        if not hasattr(self, "header") or not self.header.winfo_exists():
+            return
+        canvas = self.header
+        canvas.delete("all")
+        width = max(360, canvas.winfo_width())
+        compact = width < 900
+        height = 106 if compact else 82
+        canvas.configure(height=height)
+        if canvas.winfo_manager() == "place":
+            canvas.place_configure(height=height)
+
+        navigation_view = getattr(self, "_navigation_current", "home")
+        if navigation_view in {"home", "fort_dashboard"} and getattr(self, "_hero_backdrop_pil", None) is not None:
+            source = self._hero_backdrop_pil
+            header_image = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
+                                        centering=(.5, .04)).convert("RGBA")
+            tint = Image.new("RGBA", (width, height), (16, 29, 25, 152))
+            header_image = Image.alpha_composite(header_image, tint)
+            self._header_photo = ImageTk.PhotoImage(header_image.convert("RGB"), master=self)
+            canvas.create_image(0, 0, image=self._header_photo, anchor="nw", tags="header_art")
+        else:
+            canvas.create_rectangle(0, 0, width, height, fill="#101D19", outline="")
+        canvas.create_line(0, height-1, width, height-1, fill="#68736A")
+
+        logo_size = 32 if compact else 42
+        logo_x = 42 if compact else 52
+        logo_y = 29 if compact else 39
+        if self.brand_logo_photo is not None:
+            canvas.create_image(logo_x, logo_y, image=self.brand_logo_photo)
+        else:
+            canvas.create_text(logo_x, logo_y, text="▲", fill=COLORS["lime"],
+                               font=("Segoe UI", 22, "bold"))
+        brand_x = logo_x + (logo_size // 2) + 10
+        canvas.create_text(brand_x, 29 if compact else 28, text="TREK WITH ME",
+                           anchor="w", fill=COLORS["white"],
+                           font=("Segoe UI", 13 if compact else 15, "bold"))
+        if not compact:
+            canvas.create_text(brand_x, 51, text="SAHYADRI FORT GUIDE", anchor="w",
+                               fill=COLORS["muted"], font=("Segoe UI", 7, "bold"))
+        else:
+            canvas.create_text(brand_x, 47, text="SAHYADRI FORT GUIDE", anchor="w",
+                               fill=COLORS["muted"], font=("Segoe UI", 6, "bold"))
+
+        active_home = getattr(self, "_navigation_current", "home") in {"home", "discover"}
+        nav_font = ("Segoe UI", 8 if compact else 9, "bold")
+        discover_color = COLORS["white"] if active_home else COLORS["muted"]
+        collection_color = COLORS["muted"] if active_home else COLORS["white"]
+        if compact:
+            discover_pos = (30, 83)
+            collection_pos = (112, 83)
+            map_pos = (width-24, 83)
+            distance_pos = (width-97, 83)
+            discover_text, collection_text = "DISCOVER", "YOUR JOURNEY"
+            map_text, distance_text = "MAP ↗", "DISTANCE"
+        else:
+            discover_pos = (306, 39)
+            collection_pos = (422, 39)
+            map_pos = (width-200, 39)
+            distance_pos = (width-24, 39)
+            discover_text, collection_text = "DISCOVER", "FORT COLLECTION"
+            map_text, distance_text = "OPEN MAP ↗", "DISTANCE FROM ME"
+
+        def nav_text(tag, position, text, color, command, anchor="w"):
+            item = canvas.create_text(position[0], position[1], text=text, anchor=anchor,
+                                      fill=color, font=nav_font, tags=("nav_link", tag))
+            canvas.tag_bind(tag, "<Button-1>", lambda _event: command())
+            canvas.tag_bind(tag, "<Enter>", lambda _event, i=item: canvas.itemconfigure(i, fill=COLORS["lime"]))
+            canvas.tag_bind(tag, "<Leave>", lambda _event, i=item, c=color: canvas.itemconfigure(i, fill=c))
+
+        nav_text("nav_discover", discover_pos, discover_text, discover_color, self._show_discover)
+        nav_text("nav_collection", collection_pos, collection_text, collection_color, self._focus_collection)
+        if navigation_view in {"home", "fort_dashboard"}:
+            nav_text("nav_map", map_pos, map_text, COLORS["white"], self._open_selected_map, "e")
+        distance_color = "#858C85" if getattr(self, "_distance_busy", False) else COLORS["lime"]
+        distance_action = (lambda: None) if getattr(self, "_distance_busy", False) else self._open_distance_collection
+        nav_text("nav_distance", distance_pos, distance_text, distance_color, distance_action, "e")
