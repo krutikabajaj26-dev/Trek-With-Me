@@ -26,8 +26,13 @@ class FortAtlasApp(LayoutMixin, AnimationMixin, BrowsingMixin, LocationMixin, De
         )
         self.selected_fort = self.featured_fort
         self.photo_sources = {}
+        self.photo_gallery_sources = {}
+        self.satellite_sources = {}
         self.hero_image = None
         self._hero_photo_key = None
+        self._home_photo_index = 0
+        self._dashboard_photo_index = 0
+        self._dashboard_satellite_mode = False
         self._intro_window = None
         self._intro_canvas = None
         self._intro_images = []
