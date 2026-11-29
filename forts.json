@@ -43,7 +43,10 @@
     ],
     "getting_up": "Gradual stone steps starting from Malavali / Lohagadwadi village.",
     "allow_time": "3-4 hours",
-    "safety": "Steps become slippery in monsoon; stay clear of windy ridge edges."
+    "safety": "Steps become slippery in monsoon; stay clear of windy ridge edges.",
+    "stairs": "Approx. 300 gradual stone steps from Lohagadwadi base",
+    "difficulty": "Easy",
+    "best_season": "Jun - Feb (Monsoon & Winter)"
   },
   {
     "id": "raigad",
@@ -89,7 +92,10 @@
     ],
     "getting_up": "Around 1,737 stone steps from Pachad base, or a 5-minute ropeway ride.",
     "allow_time": "Full day (5-6 hours)",
-    "safety": "Carry ample water; ropeway lines can have waiting times during weekends."
+    "safety": "Carry ample water; ropeway lines can have waiting times during weekends.",
+    "stairs": "Approx. 1,737 stone steps from Pachad base (or 5-min ropeway)",
+    "difficulty": "Moderate",
+    "best_season": "Oct - Feb"
   },
   {
     "id": "rajgad",
@@ -135,7 +141,10 @@
     ],
     "getting_up": "Steep trek from Gunjavane (challenging) or Pali village (easier stairs).",
     "allow_time": "6-8 hours or overnight camp",
-    "safety": "Difficult climb to Balekilla; do not trek in heavy fog or night."
+    "safety": "Difficult climb to Balekilla; do not trek in heavy fog or night.",
+    "stairs": "Steep trail from Gunjavane or stone steps via Pali Darwaja",
+    "difficulty": "Challenging",
+    "best_season": "Oct - Feb"
   },
   {
     "id": "sinhagad",
@@ -181,7 +190,10 @@
     ],
     "getting_up": "Motorable road to the top from base, or a 2-hour walking trek from Atkarwadi.",
     "allow_time": "3-4 hours",
-    "safety": "Heavy traffic jams on weekends; avoid steep unpaved dirt trails when wet."
+    "safety": "Heavy traffic jams on weekends; avoid steep unpaved dirt trails when wet.",
+    "stairs": "Motorable road + short stone steps, or 2-hr Atkarwadi trail",
+    "difficulty": "Easy",
+    "best_season": "All year (Best Jun - Feb)"
   },
   {
     "id": "pratapgad",
@@ -227,7 +239,10 @@
     ],
     "getting_up": "Well-paved 450 stone steps from vehicle parking.",
     "allow_time": "2-3 hours",
-    "safety": "Well maintained; monkeys near food stalls require caution."
+    "safety": "Well maintained; monkeys near food stalls require caution.",
+    "stairs": "Approx. 450 well-paved stone steps from parking",
+    "difficulty": "Easy",
+    "best_season": "Oct - May"
   },
   {
     "id": "shivneri",
@@ -273,7 +288,10 @@
     ],
     "getting_up": "Paved and stepped trail with railings from the main parking gate.",
     "allow_time": "3-4 hours",
-    "safety": "Mild gradient, family friendly; carry sunscreen and hats in summer."
+    "safety": "Mild gradient, family friendly; carry sunscreen and hats in summer.",
+    "stairs": "Paved stone steps with railings through 7 defensive gates",
+    "difficulty": "Easy",
+    "best_season": "Oct - Feb"
   },
   {
     "id": "sindhudurg",
@@ -319,7 +337,10 @@
     ],
     "getting_up": "Accessible only by local ferry boats from Malvan jetty (15-minute ride).",
     "allow_time": "2-3 hours on the island",
-    "safety": "Boat services suspended during rough seas or monsoon (June to Sept)."
+    "safety": "Boat services suspended during rough seas or monsoon (June to Sept).",
+    "stairs": "No climb - 15-min ferry boat from Malvan jetty",
+    "difficulty": "Easy (Sea Ferry)",
+    "best_season": "Oct - May (Closed Jun - Sep)"
   },
   {
     "id": "panhala",
@@ -365,7 +386,10 @@
     ],
     "getting_up": "Motorable road leads directly onto the fort plateau; well connected by buses.",
     "allow_time": "3-4 hours",
-    "safety": "Very tourist-accessible; pleasant climate year-round."
+    "safety": "Very tourist-accessible; pleasant climate year-round.",
+    "stairs": "Motorable road directly onto plateau; flat fort walks",
+    "difficulty": "Easy",
+    "best_season": "All year"
   },
   {
     "id": "torna",
@@ -415,7 +439,10 @@
     "sources": [
       "https://maharashtratourism.gov.in/fort/torna/",
       "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20VI/Chap%20%2820%29/Places%20Of%20Interest.htm"
-    ]
+    ],
+    "stairs": "Steep rocky ascent with iron railings/steps from Velhe (3-4 hrs)",
+    "difficulty": "Challenging",
+    "best_season": "Oct - Feb"
   },
   {
     "id": "purandar",
@@ -465,7 +492,10 @@
     "sources": [
       "https://maharashtratourism.gov.in/fort/purandar/",
       "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20VI/Chap%20%2820%29/Places%20Of%20Interest.htm"
-    ]
+    ],
+    "stairs": "Approach road + stepped ascent to Upper Fort & Vajragad",
+    "difficulty": "Easy - Moderate",
+    "best_season": "Oct - Feb"
   },
   {
     "id": "visapur",
@@ -510,7 +540,10 @@
     "sources": [
       "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/pune/lohagad-and-visapur.html",
       "https://www.visitmaharashtra.co.in/curated-itineraries/monsoon-trails/visapur-fort"
-    ]
+    ],
+    "stairs": "Steep stepped stream trail from Bhaje / Malavli",
+    "difficulty": "Moderate",
+    "best_season": "Jun - Feb"
   },
   {
     "id": "tikona",
@@ -550,6 +583,9 @@
     "sources": [
       "https://www.pmrda.gov.in/en/tourism/",
       "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20VI/Chap%20%2820%29/Places%20Of%20Interest.htm"
-    ]
+    ],
+    "stairs": "Short climb with steep rock-cut steps & railings near summit",
+    "difficulty": "Easy - Moderate",
+    "best_season": "Jun - Feb"
   }
 ]
